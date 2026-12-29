@@ -59,6 +59,16 @@ def main() -> None:
         if extras.is_dir():
             shutil.copytree(extras, component, dirs_exist_ok=True)
 
+        # Fail closed if a release changes the reviewed camera implementation.
+        record = component / "testbuild.json"
+        pins = json.loads(record.read_text())
+        camera = component / "camera.py"
+        blob = subprocess.check_output(["git", "hash-object", str(camera)], cwd=ha, text=True).strip()
+        if pins["camera_blob"] != blob:
+            raise RuntimeError("Camera implementation changed; review the live view and talk-back patches")
+        pins["core"] = args.tag
+        record.write_text(json.dumps(pins, indent=2) + "\n")
+
         # Custom integrations do not get core's generated translations
         run("python3", "-m", "script.translations", "develop",
             "--integration", domain, cwd=ha)
