@@ -1,0 +1,17 @@
+name: Check HomeKit test build
+on:
+  push:
+    branches: ['test/homekit-nut-*']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: pip install orjson voluptuous
+      - run: python tools/build.py --tag 2026.12.4 --build 2
+      - run: python -m compileall -q custom_components
