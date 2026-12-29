@@ -1,0 +1,8 @@
+{
+  "sources": {
+    "home-assistant/core#194068": "1df1b921e7077b8f3af5faa76243fb5a41022f4e",
+    "alexdonzel/core#1": "a9b93c9524db864d2c7a353acc344794c4bec50c"
+  },
+  "camera_blob": "93a58672e506128b02a09749ccfe9665c0e511eb",
+  "core": "2026.12.4"
+}
